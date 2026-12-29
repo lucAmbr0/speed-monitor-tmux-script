@@ -1,1 +1,1 @@
-"""Speed Monitor add-on tests."""
+"""Speed Monitor script tests."""

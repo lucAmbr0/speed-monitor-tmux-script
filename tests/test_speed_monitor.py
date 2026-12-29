@@ -160,8 +160,8 @@ class PollTests(unittest.TestCase):
 
             notify.assert_called_once()
             self.assertEqual(
-                [key for key, _value in dashboard_reports],
-                ["Uptime 24h", "Uptime 7d"],
+                [(key, color) for key, _value, color in dashboard_reports],
+                [("Uptime 24h", "muted"), ("Uptime 7d", "muted")],
             )
             saved = json.loads(state_path.read_text(encoding="utf-8"))
             self.assertTrue(saved["alert_active"])
@@ -202,6 +202,15 @@ class PollTests(unittest.TestCase):
             ):
                 monitor.poll()
             notify.assert_not_called()
+
+
+    def test_uptime_color_thresholds(self):
+        self.assertEqual(monitor.uptime_color(None), "muted")
+        self.assertEqual(monitor.uptime_color(100.0), "green")
+        self.assertEqual(monitor.uptime_color(98.0), "green")
+        self.assertEqual(monitor.uptime_color(97.9), "orange")
+        self.assertEqual(monitor.uptime_color(90.0), "orange")
+        self.assertEqual(monitor.uptime_color(89.9), "red")
 
 
 if __name__ == "__main__":

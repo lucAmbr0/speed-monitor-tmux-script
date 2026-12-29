@@ -17,7 +17,7 @@ the manager dashboard.
   alerts are suppressed until the connection recovers.
 - Reports `Uptime 24h` and `Uptime 7d` to the manager dashboard.
 
-The add-on runs as a one-shot task every 60 seconds. The manager schedules
+The script runs as a one-shot task every 60 seconds. The manager schedules
 recurring runs independently of how long each check takes.
 
 ## Requirements
@@ -35,7 +35,7 @@ pkg install python iputils
 
 ## Install and configure
 
-Place the add-on directory at
+Place the script directory at
 `~/tmux-scripts-manager/scripts/speed-monitor-tmux-script`. From that
 directory, request permission to access the Iliadbox:
 
@@ -46,7 +46,7 @@ python speed-monitor.py --authorize
 Approve the request in the Iliadbox interface. The app token is saved locally
 in `.speed-monitor-token`; it is excluded from version control.
 
-Create a `.env` file in the add-on directory:
+Create a `.env` file in the script directory:
 
 ```text
 NTFY_TOPIC=your-private-topic
@@ -64,12 +64,12 @@ optional; the shown values are the defaults. Protect the file:
 chmod 600 .env
 ```
 
-The manager discovers add-ons automatically. To check that it found this one,
+The manager discovers scripts automatically. To check that it found this one,
 run `python manager.py --check` from the manager directory.
 
 ## Dashboard uptime
 
-Uptime is estimated from the add-on's recorded check results, not measured
+Uptime is estimated from the script's recorded check results, not measured
 continuously. Each result is applied to the sampled interval that follows it,
 up to three minutes; longer gaps are excluded from the calculation. When first
 installed, the percentages cover only the period for which results have been
@@ -78,12 +78,12 @@ collected. Until there is a measurable interval, the dashboard displays
 
 ## Privacy and network access
 
-The Iliadbox app token and runtime history stay in the add-on directory and
+The Iliadbox app token and runtime history stay in the script directory and
 are ignored by Git. The ntfy message contains only a connection-degradation
 summary; use a private, hard-to-guess topic. Dashboard reports are sent over
 your LAN. The manager dashboard has no authentication, so keep it on a trusted
 network and do not expose its port to the internet.
 
 The connection state comes from the Iliadbox API. Latency and packet loss are
-measured by the device running this add-on using `ping`; ICMP access to
+measured by the device running this script using `ping`; ICMP access to
 `1.1.1.1` must be available for those measurements.

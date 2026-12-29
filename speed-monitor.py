@@ -295,6 +295,16 @@ def save_sample(state, good, timestamp):
     )
 
 
+def uptime_color(percentage):
+    if percentage is None:
+        return "muted"
+    if percentage >= 98:
+        return "green"
+    if percentage >= 90:
+        return "orange"
+    return "red"
+
+
 def report_dashboard(values):
     dashboard_url = os.environ.get("MANAGER_DASHBOARD_URL", "").rstrip("/")
     parsed_url = urlsplit(dashboard_url)
@@ -303,8 +313,8 @@ def report_dashboard(values):
             "Set MANAGER_DASHBOARD_URL in the task's .env file to report uptime"
         )
     endpoint = f"{dashboard_url}/api/report/{quote(ROOT.name, safe='')}"
-    for key, value in values:
-        body = json.dumps({"key": key, "value": value}).encode()
+    for key, value, color in values:
+        body = json.dumps({"key": key, "value": value, "color": color}).encode()
         req = Request(
             endpoint,
             data=body,
@@ -440,7 +450,7 @@ def poll():
                 f"{key}: {value} (based on {observed / 60:.1f} observed minutes)",
                 flush=True,
             )
-        reports.append((key, value))
+        reports.append((key, value, uptime_color(percentage)))
     report_dashboard(reports)
 
 
