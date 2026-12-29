@@ -1,0 +1,6 @@
+{
+  "name": "speed-monitor",
+  "command": ["python", "speed-monitor.py"],
+  "interval_seconds": 60,
+  "timeout_seconds": 90
+}

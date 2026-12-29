@@ -1,0 +1,5 @@
+.env
+.speed-monitor-token
+.speed-monitor-state.json
+__pycache__/
+*.py[cod]
